@@ -1,0 +1,6 @@
+{
+  "name": "Red Alert Reborn — Phase 1",
+  "description": "Android Native + Rust BYOF Phase 1 project blueprint and GitHub Actions APK build companion for original Red Alert 2 assets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
