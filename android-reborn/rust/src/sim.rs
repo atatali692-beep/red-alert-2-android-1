@@ -428,6 +428,7 @@ impl RulesDb {
                 armor: ArmorType::None,
                 primary_weapon: Some("M60".into()),
                 has_turret: false,
+                is_harvester: false,
                 is_infantry: true,
                 build_ticks: 25,
             },

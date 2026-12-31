@@ -440,7 +440,7 @@ fn lookup_remapped_color(
         ];
     }
 
-    let rgba = pal.rgba(idx);
+    let rgba = pal.color(idx);
     [rgba[0], rgba[1], rgba[2]]
 }
 
@@ -811,7 +811,7 @@ pub fn list_available_voxels(asset_dir: &str) -> Result<Vec<VoxelPresetInfo>, St
                 has_turret,
                 has_barrel,
                 has_hva,
-                size_bytes: entry.size,
+                size_bytes: entry.size as u32,
             });
         }
     }

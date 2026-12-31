@@ -292,7 +292,7 @@ pub fn list_available_audio(asset_dir: &str) -> Vec<AudioEntryInfo> {
                         name: name.to_string(),
                         label: label.to_string(),
                         category: "Music".to_string(),
-                        size_bytes: e.size,
+                        size_bytes: e.size as u32,
                     });
                 }
             }
@@ -311,7 +311,7 @@ pub fn list_available_audio(asset_dir: &str) -> Vec<AudioEntryInfo> {
                                 name: name.to_string(),
                                 label: label.to_string(),
                                 category: cat.to_string(),
-                                size_bytes: e.size,
+                                size_bytes: e.size as u32,
                             });
                         }
                     }
