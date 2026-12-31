@@ -1,5 +1,5 @@
 /// Westwood 6-bit VGA palette (256 entries, 768 bytes) converted to 8-bit RGBA.
-#[derive(Clone)]
+#[derive(Debug, Clone)]
 pub struct Palette {
     pub rgba: [[u8; 4]; 256],
 }

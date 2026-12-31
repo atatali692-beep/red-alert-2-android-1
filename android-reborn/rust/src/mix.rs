@@ -93,7 +93,7 @@ fn decrypt_blowfish_ecb(key: &[u8; 56], data: &[u8]) -> Result<Vec<u8>, String> 
             data.len()
         ));
     }
-    let cipher = Blowfish::new_from_slice(key)
+    let cipher = <Blowfish as KeyInit>::new_from_slice(key)
         .map_err(|e| format!("Blowfish key init failed: {e}"))?;
     let mut out = data.to_vec();
     for block in out.chunks_exact_mut(8) {

@@ -987,7 +987,7 @@ impl Simulation {
         // Central rock ridge with gap
         let mid_x = w / 2;
         let mid_y = h / 2;
-        for dy in -3..=3 {
+        for dy in -3i32..=3 {
             if dy.abs() >= 2 {
                 set_cell(mid_x - 1, mid_y + dy, CellKind::Rock, 0);
                 set_cell(mid_x, mid_y + dy, CellKind::Rock, 0);
