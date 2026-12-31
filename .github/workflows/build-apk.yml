@@ -49,7 +49,8 @@ jobs:
             | tar -xz -C "$HOME/.cargo/bin" --strip-components=1
           chmod +x "$HOME/.cargo/bin"/cargo-ndk*
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-          "$HOME/.cargo/bin/cargo-ndk" --version
+          export PATH="$HOME/.cargo/bin:$PATH"
+          cargo ndk --version
 
       - name: Install Android SDK 35 and NDK
         run: |
