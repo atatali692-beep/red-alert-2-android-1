@@ -185,14 +185,17 @@ fun ClassicPlayScreen(assetDir: String, availableMaps: List<String>) {
 
     // Load real 60x48 cameo.mix icons on entry
     LaunchedEffect(assetDir) {
-        withContext(Dispatchers.IO) {
-            for (slot in SIDEBAR_UNITS + SIDEBAR_BUILDINGS) {
-                val bmp = NativeBridge.decodeCameoIcon(assetDir, slot.iconFile)
-                if (bmp != null) {
-                    cameoCache[slot.code] = bmp
+        val loaded = withContext(Dispatchers.IO) {
+            buildMap {
+                for (slot in SIDEBAR_UNITS + SIDEBAR_BUILDINGS) {
+                    val bmp = NativeBridge.decodeCameoIcon(assetDir, slot.iconFile)
+                    if (bmp != null) {
+                        put(slot.code, bmp)
+                    }
                 }
             }
         }
+        cameoCache.putAll(loaded)
     }
 
     suspend fun refreshVisuals() {
